@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "figures": [
+    {
+      "head": "f0000000",
+      "tail": "00000001",
+      "name": "Garden Scout",
+      "character": "Garden Scout",
+      "amiiboSeries": "Format example",
+      "gameSeries": "Moon Garden",
+      "type": "Figure",
+      "gamesSwitch": [
+        {
+          "gameName": "Moon Garden (fictional example)",
+          "gameID": [],
+          "amiiboUsage": [
+            {
+              "Usage": "Scan at the greenhouse to receive one seed packet per day.",
+              "write": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

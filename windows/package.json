@@ -1,0 +1,8 @@
+{
+  "name": "powertag-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Experimental Windows x64 shared PowerTag identity writer",
+  "dependencies": { "fflate": "0.8.2", "maboii": "1.1.0", "node-hid": "3.2.0", "lucide": "0.468.0" }
+}

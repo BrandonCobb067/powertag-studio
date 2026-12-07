@@ -1,0 +1,63 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      fflate:
+        specifier: 0.8.2
+        version: 0.8.2
+      lucide:
+        specifier: 0.468.0
+        version: 0.468.0
+      maboii:
+        specifier: 1.1.0
+        version: 1.1.0
+      node-hid:
+        specifier: 3.2.0
+        version: 3.2.0
+
+packages:
+
+  fflate@0.8.2:
+    resolution: {integrity: sha512-cPJU47OaAoCbg0pBvzsgpTPhmhqI5eJjh/JIu8tPj5q+T7iLvW/JAYUqmE7KOB4R1ZyEhzBaIQpQpardBF5z8A==}
+
+  lucide@0.468.0:
+    resolution: {integrity: sha512-UFbgwji/ZnAV7iTTE4jujyTV7J95AILKyATDUrqOJrMcUGfXvGjw3c1mcuHZUX2oJfkrAGU9KoxkrLQk2jjtiA==}
+
+  maboii@1.1.0:
+    resolution: {integrity: sha512-kz91cDo0V2RMMk9i/BnlxYiNAKzKrMOmXoOADGwiyIdwJ1KYjNcuOFC6rWLmPW19b+vU2OjASJB29GHtFXO31Q==}
+
+  node-addon-api@3.2.1:
+    resolution: {integrity: sha512-mmcei9JghVNDYydghQmeDX8KoAm0FAiYyIcUt/N4nhyAipB17pllZQDOJD2fotxABnt4Mdz+dKTO7eftLg4d0A==}
+
+  node-hid@3.2.0:
+    resolution: {integrity: sha512-DJZcRV2QYboBay7AYNrtIdsKBOwInblf7fU7fuDmbxLecfKkMNy0hNUDx0gXtkndUV0DXP6hYL09IDrfYbh5pw==}
+    engines: {node: '>=10.16'}
+    hasBin: true
+
+  pkg-prebuilds@1.1.0:
+    resolution: {integrity: sha512-jyai+KTQ2OwbN6iRYw88XbYOMgtpoSYJpjYebx7d9ihqz3txNi3ucsBt3va0iVWe6svSlaqpijMHFF/eJCMZzg==}
+    engines: {node: '>= 14.15.0'}
+    hasBin: true
+
+snapshots:
+
+  fflate@0.8.2: {}
+
+  lucide@0.468.0: {}
+
+  maboii@1.1.0: {}
+
+  node-addon-api@3.2.1: {}
+
+  node-hid@3.2.0:
+    dependencies:
+      node-addon-api: 3.2.1
+      pkg-prebuilds: 1.1.0
+
+  pkg-prebuilds@1.1.0: {}

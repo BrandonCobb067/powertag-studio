@@ -1,0 +1,38 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtemp,writeFile,readFile,mkdir,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {execFileSync} from 'node:child_process';
+import {zipSync,strToU8} from 'fflate';
+import {homeworldStore} from '../../windows/homeworld.mjs';
+import {loadArchive,clearLibrary,driveUrl} from '../src/library.mjs';
+import {catalogFigures} from '../../shared/catalog-format.mjs';
+const file=s=>fileURLToPath(new URL(s,import.meta.url));
+test('one ZIP carries the same figure, game reward and BIN on Windows and Android',async t=>{
+  const temp=await mkdtemp(path.join(tmpdir(),'studio-format-'));t.after(()=>rm(temp,{recursive:true,force:true}));
+  const input=path.join(temp,'in');await mkdir(input);
+  const sample=Buffer.alloc(540);sample.set([4,1,2,143,3,4,5,6,4]);sample.set([241,16,255,238],12);sample.set([240,0,0,0,0,0,0,1],84);
+  await writeFile(path.join(input,'synthetic.bin'),sample);await writeFile(path.join(input,'duplicate.bin'),sample);
+  const zip=path.join(temp,'test.zip');
+  execFileSync(process.execPath,[file('../../windows/pack-library.mjs'),input,zip,file('../../examples/catalog.json')]);
+  const bytes=await readFile(zip);
+  let mobileRows;const mobile=await loadArchive(bytes,[],rows=>mobileRows=rows);
+  assert.equal(mobile.length,1);assert.equal(mobile[0].amiiboId,'f000000000000001');
+  const win=await homeworldStore(temp);await win.open(bytes);
+  const reopened=await homeworldStore(temp);
+  assert.deepEqual(reopened.catalog([]),mobileRows);assert.equal(mobileRows[0].gamesSwitch[0].amiiboUsage[0].write,false);
+  assert.equal(reopened.library([],mobileRows)[0].id,mobile[0].id);
+  clearLibrary(mobile);assert.ok(mobile[0].data.every(b=>!b));
+  const broken=zipSync({'manifest.json':strToU8(JSON.stringify({format:'powertag-library',version:1,files:[{id:'0'.repeat(64)}]}))});
+  await assert.rejects(()=>loadArchive(broken,[]));await assert.rejects(()=>win.open(broken));assert.deepEqual(win.catalog([]),mobileRows);
+});
+test('metadata without BINs is valid and unsafe or malformed input is rejected',async()=>{
+  const figures=JSON.parse(await readFile(file('../../examples/catalog.json')));
+  const bytes=zipSync({'manifest.json':strToU8('{"format":"powertag-library","version":1,"files":[]}'),'catalog.json':strToU8(JSON.stringify(figures))});
+  let rows;assert.deepEqual(await loadArchive(bytes,[],value=>rows=value),[]);assert.equal(rows[0].name,'Garden Scout');
+  assert.throws(()=>catalogFigures({schema:1,figures:[{...rows[0],head:'<script>'}]}));
+  assert.throws(()=>driveUrl('https://example.org/folder'));
+  assert.match(driveUrl('https://drive.google.com/file/d/fictional-example/view'),/export=download/);
+});

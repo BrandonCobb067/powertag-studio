@@ -1,0 +1,27 @@
+{
+  "name": "powertag-studio-mobile",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 4320 --strictPort",
+    "build": "vite build",
+    "test": "node --test tests/*.test.mjs",
+    "sync": "pnpm build && cap sync",
+    "android": "cap open android",
+    "native:setup": "node setup-native.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "7.4.3",
+    "@capacitor/core": "7.4.3",
+    "@capacitor/ios": "7.4.3",
+    "fflate": "0.8.2",
+    "lucide": "0.468.0",
+    "maboii": "1.1.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "7.4.3",
+    "vite": "6.4.1",
+    "vite-plugin-node-polyfills": "0.24.0"
+  }
+}

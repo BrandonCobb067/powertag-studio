@@ -1,0 +1,25 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtemp,rm} from 'node:fs/promises';
+import path from 'node:path';
+import {tmpdir} from 'node:os';
+import {spawn} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import {once} from 'node:events';
+import {zipSync,strToU8} from 'fflate';
+test('Windows serves the UI and opens a catalog-only ZIP without a reader or secrets',{timeout:20000},async t=>{
+  const dir=await mkdtemp(path.join(tmpdir(),'studio-ui-'));
+  const child=spawn(process.execPath,[fileURLToPath(new URL('../../windows/server.mjs',import.meta.url))],{env:{...process.env,STUDIO_DATA_DIR:dir,POWERTAG_OFFLINE:'1'},stdio:['ignore','pipe','inherit']});
+  const stopped=once(child,'exit');t.after(async()=>{child.kill();await stopped;await rm(dir,{recursive:true,force:true});});
+  const [line]=await Promise.race([once(child.stdout,'data'),stopped.then(()=>{throw Error('Server exited')})]);
+  const base=String(line).match(/http:\/\/127\.0\.0\.1:\d+/)[0];
+  assert.match(await (await fetch(base)).text(),/Open library ZIP/);
+  for(const asset of ['icons.js','garden-scout.svg'])assert.equal((await fetch(base+'/'+asset)).status,200);
+  const state=async()=>(await fetch(base+'/api/state')).json();
+  const {token}=await state();
+  const figures=[{head:'f0000000',tail:'00000001',name:'Garden Scout',amiiboSeries:'Example'}];
+  const body=zipSync({'manifest.json':strToU8('{"format":"powertag-library","version":1,"files":[]}'),'catalog.json':strToU8(JSON.stringify({schema:1,figures}))});
+  assert.equal((await fetch(base+'/api/open-library',{method:'POST',body})).status,403);
+  assert.equal((await fetch(base+'/api/open-library',{method:'POST',body,headers:{origin:base,'x-app-token':token}})).status,200);
+  const current=await state();assert.equal(current.catalog.find(r=>r.head==='f0000000').name,'Garden Scout');assert.equal(current.library.length,0);
+});

@@ -6,7 +6,7 @@ These instructions apply to the public Windows and Android apps. Keep the public
 
 1. Start with the source the user names: a folder of backups, an existing Studio library ZIP, or a Drive file they have permission to use. For a Windows installation, individual imports are in `windows/data/bins/` and the last opened archive is `windows/data/opened-library.zip`, unless the data directory was changed. A fresh clone has neither. If the user supplies a Studio ZIP, open it directly in the app. No unpacking or keys are needed to browse it.
 2. If searching a folder, search only the supplied location. In PowerShell, `Get-ChildItem -LiteralPath $folder -Recurse -File -Filter '*.bin'` lists candidates. A filename alone cannot distinguish figure variants. The apps use the 16-digit figure ID inside the file. The 64-digit SHA-256 identifies the exact backup, so multiple backups can match one figure.
-3. If no source is available, ask for the backup folder or a permitted source. For online BINs, use files the provider is authorized to distribute. The public catalog provides metadata and image URLs only. If a BIN is missing, leave it missing and continue with the preview and rewards.
+3. If the requested figure is missing locally, follow [the online lookup steps](#look-online-for-a-missing-bin). The public figure catalog supplies metadata and preview URLs only.
 
 From the repository root, set `$bin` to the path of one candidate and run:
 
@@ -16,6 +16,13 @@ if ($LASTEXITCODE -ne 0) { throw 'Unsupported BIN. Keep the original unchanged.'
 ```
 
 This checks raw structure and reads the ID. It does not authenticate the dump or write to a tag.
+
+## Look online for a missing BIN
+
+1. Identify the exact figure in the catalog first. Record its name, series, variant and 16-digit ID (`head` followed by `tail`). Characters can have multiple releases with the same name.
+2. Check [AmiiboDB/Amiibo](https://github.com/AmiiboDB/Amiibo). In GitHub's **Go to file** box, type the character name and look for a `.bin` under **Amiibo Bin**. Check the series and variant in the path. The separate **Amiibo NFC** folder contains a different format. Read the upstream README for known problems. Coverage and filenames can change.
+3. A filename match is a candidate. For a lookup request, report the upstream path and whether the ID was verified. If the user also wants an import, use a copy they are authorized to obtain, save it in their private library outside this checkout, and run `inspectBin` as shown above. Import it only if its embedded ID matches the requested variant. A public listing alone does not establish redistribution rights.
+4. If there is no verified match, report the figure and source checked, leave the card marked **No BIN**, and continue with its image and rewards. Keep this repository source-only. Do not vendor the upstream collection, add it as a submodule, or attach BINs or library ZIPs to issues or releases.
 
 ## Match the figure and find its preview
 

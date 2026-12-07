@@ -6,7 +6,7 @@ An independent Windows and Android app for browsing an amiibo collection, checki
 
 [View the Android reward screen](docs/android-preview.png). Both previews use the included fictional game and original art.
 
-**[Make a Google Drive library](LIBRARY-FORMAT.md)** · **[Example game rewards](examples/catalog.json)** · **[Third-party credits](THIRD-PARTY.md)**
+**[Make a Google Drive library](LIBRARY-FORMAT.md)** · **[Find BINs and preview images (agent guide)](AGENTS.md)** · **[Example game rewards](examples/catalog.json)** · **[Third-party credits](THIRD-PARTY.md)**
 
 | | Windows | Android |
 | --- | --- | --- |
